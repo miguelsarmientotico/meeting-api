@@ -1,0 +1,38 @@
+	plugins {
+		id 'java'
+		id 'org.springframework.boot' version '3.3.1'
+		id 'io.spring.dependency-management' version '1.1.5'
+	}
+
+	group = 'com.unsa'
+	version = '0.0.1-SNAPSHOT'
+
+	java {
+		toolchain {
+			languageVersion = JavaLanguageVersion.of(21)
+		}
+	}
+
+	repositories {
+		mavenCentral()
+	}
+
+	dependencies {
+		implementation 'org.springframework.boot:spring-boot-starter-data-mongodb'
+		implementation 'org.springframework.boot:spring-boot-starter-validation'
+		compileOnly 'org.projectlombok:lombok'
+		annotationProcessor 'org.projectlombok:lombok'
+		implementation 'org.springframework.boot:spring-boot-starter-web'
+		implementation 'org.springframework.boot:spring-boot-starter'
+		implementation 'org.springframework.boot:spring-boot-starter-mail'
+		developmentOnly 'org.springframework.boot:spring-boot-devtools'
+		testImplementation 'org.springframework.boot:spring-boot-starter-test'
+		testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+		// Dependencias de Google API actualizadas
+		//implementation 'com.google.api-client:google-api-client:1.33.3'
+		//implementation 'com.google.apis:google-api-services-calendar:v3-rev305-1.25.0'
+	}
+
+	tasks.named('test') {
+		useJUnitPlatform()
+	}
